@@ -2,9 +2,9 @@
 name: structured-data
 description: Audits, writes and validates Schema.org JSON-LD and checks that business entities are described consistently. Use when asked about schema markup, rich results, JSON-LD errors, Organization, LocalBusiness, Product, Review, Breadcrumb, Article or accommodation markup, FAQ schema, or structured data manual actions.
 license: MIT
-compatibility: Needs web access to check live pages. Google's and Schema.org's validators need a browser.
+compatibility: Needs web access to check live pages. Google's and Schema.org's validators need a browser. The self-check script needs Python 3.9 or later.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Structured data and entities
@@ -52,6 +52,27 @@ Covers JSON-LD, Microdata and RDFa, Google's rich result rules, and entity consi
 
 Then complete corrected JSON-LD for each template, with a note on where every value comes from.
 
+## Self-check
+
+Do this before showing any result. It takes minutes and removes most wrong findings.
+
+1. Write the findings to a file and test them again, following [references/self-check.md](references/self-check.md):
+   ```bash
+   python3 scripts/verify_findings.py findings.json
+   ```
+2. Drop what is not reproduced. Lower the confidence of what could not be tested.
+3. Try to disprove what is left:
+
+| Before you say | Rule out |
+| :- | :- |
+| "Markup does not match the page" | The value is visible in another form, such as a formatted price, or appears after rendering |
+| "Markup is missing" | A script adds it after loading. Check the rendered page |
+| "Google requires this property" | It is recommended, or belongs to another feature. Open the feature's own page |
+| "This earns a rich result" | The feature ended, or is limited by site type or country. Check the search gallery today |
+| Your own corrected JSON-LD | A value came from an example and not from the page. Trace each one to its source, then parse the block |
+
+4. End with the self-check line, including what you could not check.
+
 ## Validation
 
 - [Rich Results Test](https://search.google.com/test/rich-results) for Google features, and [Schema.org validator](https://validator.schema.org/) for syntax and vocabulary.
@@ -78,4 +99,5 @@ Then complete corrected JSON-LD for each template, with a note on where every va
 ## References
 
 - [patterns.md](references/patterns.md): JSON-LD for common pages, with rules for each
+- [self-check.md](references/self-check.md): how to test findings again before reporting
 - [sources.md](references/sources.md): the official page behind each source ID used in this skill

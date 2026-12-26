@@ -2,9 +2,9 @@
 name: safe-seo-remediation
 description: Turns SEO audit findings into prioritized, reversible changes with a baseline, approval gates, redirect maps, rollback plans and before-and-after checks. Use when fixing SEO issues, planning URL changes, migrations, redirects, noindex or robots.txt changes, pruning or merging pages, or when asked to implement audit recommendations.
 license: MIT
-compatibility: Making code changes needs repository access and git. Validation needs web access to a preview or production host.
+compatibility: Making code changes needs repository access and git. Validation needs web access to a preview or production host. The self-check script needs Python 3.9 or later.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Safe SEO remediation
@@ -77,6 +77,28 @@ For each change:
 
 Then a before and after table, and the change log entry.
 
+## Self-check
+
+Do this before showing any result. It takes minutes and removes most wrong changes.
+
+1. Write the changes to a file and test them again, following [references/self-check.md](references/self-check.md):
+   ```bash
+   python3 scripts/verify_findings.py findings.json
+   ```
+2. Drop what is not reproduced. Lower the confidence of what could not be tested.
+3. Try to disprove what is left:
+
+| Before you say | Rule out |
+| :- | :- |
+| "The finding is still true" | It was fixed, or came from a cached response. Reproduce it today |
+| "This change is safe" | You compared only the URLs you changed. Compare unaffected templates as well |
+| "The redirect works" | It adds a hop to an older redirect, or drops the query string |
+| "The page has no value" | Check clicks, links and conversions, not only one of them |
+| "It is approved" | The approval covered something else. Match it to these exact URLs |
+| "We can roll it back" | Caches, search indexes and browsers remember a permanent redirect |
+
+4. End with the self-check line, including what you could not check.
+
 ## Validation
 
 - Each finding's original evidence no longer reproduces.
@@ -104,4 +126,5 @@ Then a before and after table, and the change log entry.
 ## References
 
 - [redirects-and-rollback.md](references/redirects-and-rollback.md): choosing the right action, redirect maps, migrations and rollback
+- [self-check.md](references/self-check.md): how to test findings again before reporting
 - [sources.md](references/sources.md): the official page behind each source ID used in this skill

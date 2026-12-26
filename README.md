@@ -97,7 +97,7 @@ Checked against official pages on 26 December 2026.
 
 There are more in [outdated advice](.claude/skills/seo-policy-research/references/outdated-advice.md).
 
-## Two scripts you can run on their own
+## Three scripts you can run on their own
 
 They need Python 3.9 or later and nothing else. They only read.
 
@@ -107,9 +107,12 @@ python3 .claude/skills/ai-search-visibility/scripts/check_ai_crawlers.py https:/
 
 # Status, redirects, canonical, robots, schema and content of any page
 python3 .claude/skills/technical-seo-audit/scripts/seo_probe.py https://example.com/
+
+# Is an SEO report true? Tests every finding again. Start with --example
+python3 .claude/skills/technical-seo-audit/scripts/verify_findings.py findings.json
 ```
 
-Part of the output for a site that blocks training but not search:
+Part of the first script's output for a site that blocks training but not search:
 
 ```text
 Token                Operator             robots.txt  Group                Purpose
@@ -121,6 +124,7 @@ GPTBot               OpenAI               BLOCKED     GPTBot               train
 ## How these skills behave
 
 - **Official pages first.** Every rule points to one of [78 sources](SOURCE_REGISTRY.md), each with its page date and the date it was checked.
+- **They check their own work.** Before reporting, each skill tests its findings again with a script and drops what does not reproduce. See [how to validate the skills](VALIDATION.md).
 - **Evidence or it is not a finding.** URL, observation, guideline, impact, fix, risk and how to validate.
 - **No promises.** Nobody can guarantee rankings, indexing or AI citations.
 - **No tricks.** No bought links, hidden text, prompt injection, fake reviews or mass-produced pages.
@@ -135,8 +139,11 @@ SOURCE_REGISTRY.md         every source, with date and status
 AUDIT_TEMPLATE.md          audit report
 REMEDIATION_TEMPLATE.md    change plan with approval and rollback
 MONITORING_TEMPLATE.md     baseline and regular checks
+VALIDATION.md              how to test the skills, with prompts
 CHANGELOG.md               what changed
+shared/                    self-check files, copied into every skill
 scripts/                   validation and registry tools
+tests/                     script tests on a local site with planted faults
 ```
 
 ## Questions
@@ -148,6 +155,8 @@ scripts/                   validation and registry tools
 **Will this get me to number one?** No tool can promise that. These skills find and fix real problems.
 
 **How do I keep it current?** Ask your agent: "Use seo-policy-research to check for changes since the registry date."
+
+**Can the skills still be wrong?** Yes. The self-check catches findings that do not reproduce, and not every wrong conclusion. Have a person review anything important.
 
 **Can I install just one skill?** Yes. Each one carries its own list of sources.
 

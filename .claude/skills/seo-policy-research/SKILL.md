@@ -4,7 +4,7 @@ description: Researches and verifies current official SEO and AI-search guidelin
 license: MIT
 compatibility: Needs web access to check live documentation. The optional script needs Python 3.9 or later.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # SEO policy research
@@ -54,6 +54,26 @@ Covers search engine and AI platform documentation, crawler documentation, web s
 **Action:** what to do, or "nothing"
 ```
 
+## Self-check
+
+Do this before giving a verdict.
+
+1. **Open the page again and find the exact passage.** A summary made by a tool can drop a "not", an exception or a date.
+2. **Search for the opposite.** Look for an official page that would make your verdict wrong, including the platform's changelog.
+3. **Check the match:** same platform, same product, same region, and in force today. "Google Search ignores it" says nothing about Bing.
+4. **Compare the verdict with the evidence:**
+
+| Before you say | Rule out |
+| :- | :- |
+| "Confirmed" | The page only recommends it, or covers a different product |
+| "Not supported" | You did not find the page. That is "No official guidance found" |
+| "Outdated" | The replacement has a start date that has not come yet |
+| "All AI engines do this" | You read one platform's page. Name only what you read |
+
+5. If you could not open a page, say so, and lower the verdict to what the registry shows, with its date.
+
+When claims become findings in a report, test them with [references/self-check.md](references/self-check.md) too.
+
 ## Validation
 
 - Each claim links to a page you opened in this session, not only to the registry.
@@ -80,4 +100,5 @@ Covers search engine and AI platform documentation, crawler documentation, web s
 - [source-library.md](references/source-library.md): every source with requirements, audit checks and status
 - [source-hierarchy.md](references/source-hierarchy.md): how to rank evidence and settle conflicts
 - [platform-differences.md](references/platform-differences.md): the same topic across platforms
+- [self-check.md](references/self-check.md): how to test findings again before reporting
 - [outdated-advice.md](references/outdated-advice.md): common advice that is wrong or expired

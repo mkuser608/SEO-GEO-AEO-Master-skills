@@ -2,6 +2,16 @@
 
 Dates are when this repository changed. Policy dates are in [SOURCE_REGISTRY.md](SOURCE_REGISTRY.md).
 
+## 1.1.0, 2026-12-26
+
+- Every skill has a Self-check section with the usual mistakes to rule out
+- `verify_findings.py` tests findings again and rejects unsupported claims before they are reported
+- `tests/` runs the scripts against a local site with planted faults and false alarms
+- [VALIDATION.md](VALIDATION.md) explains how to test the skills
+- Fixed: `seo_probe.py` reported a correct homepage canonical as wrong when it had no trailing slash
+- Fixed: `seo_probe.py` missed `none`, which means `noindex, nofollow`
+- `seo_probe.py` also reports descriptions shared by several pages
+
 ## 1.0.0, 2026-12-26
 
 First release.

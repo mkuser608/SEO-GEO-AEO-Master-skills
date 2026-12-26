@@ -2,9 +2,9 @@
 name: nextjs-seo-engineering
 description: Inspects and fixes SEO in Next.js code, including generateMetadata, canonicals, sitemap.ts, robots.ts, rendering mode, streaming and status codes, redirects, dynamic routes and staging noindex. Use when a Next.js site has metadata, indexing, soft 404, duplicate URL, sitemap or rendering problems, or when building SEO into a Next.js app.
 license: MIT
-compatibility: Needs the site's repository. Building and testing need Node.js and the project's package manager.
+compatibility: Needs the site's repository. Building and testing need Node.js and the project's package manager. The self-check script needs Python 3.9 or later.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Next.js SEO engineering
@@ -54,6 +54,27 @@ Next.js App Router and Pages Router. General site auditing belongs to `technical
 - One change per cause, with file and line, reason, test and rollback.
 - A before and after comparison of the response for each affected route.
 
+## Self-check
+
+Do this before showing any result. It takes minutes and removes most wrong findings.
+
+1. Write the findings to a file and test them again, following [references/self-check.md](references/self-check.md):
+   ```bash
+   python3 scripts/verify_findings.py findings.json
+   ```
+2. Drop what is not reproduced. Lower the confidence of what could not be tested.
+3. Try to disprove what is left:
+
+| Before you say | Rule out |
+| :- | :- |
+| "The canonical is inherited" | The page sets its own. Read the production response, not only the layout |
+| "The page returns 200 for missing data" | You tested `next dev`, or an old build. Rebuild, then test again |
+| "Content is missing from the HTML" | React puts `<!-- -->` between values, so a plain text search misses it |
+| "This API works like this" | That is another major version. Check the installed version's documentation |
+| "My fix works" | You tested one route. Test a healthy route of each type too, and a missing slug |
+
+4. End with the self-check line, including what you could not check.
+
 ## Validation
 
 - Type check, lint, tests and production build pass.
@@ -84,4 +105,5 @@ Next.js App Router and Pages Router. General site auditing belongs to `technical
 ## References
 
 - [patterns.md](references/patterns.md): code patterns and traps with fixes
+- [self-check.md](references/self-check.md): how to test findings again before reporting
 - [sources.md](references/sources.md): the official page behind each source ID used in this skill

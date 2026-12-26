@@ -30,6 +30,8 @@
 | safe-seo-remediation | Findings with evidence | On a branch, after approval where needed | |
 | seo-monitoring | Search Console, Bing, analytics or logs | No | |
 
+Every skill also has `verify_findings.py`, which tests findings again before they are reported.
+
 ## A full audit in order
 
 1. `seo-policy-research`: check for policy changes since the registry date
@@ -39,7 +41,7 @@
 5. `structured-data`
 6. `nextjs-seo-engineering`, if the site uses Next.js
 7. `domain-authority`, if link data exists
-8. Combine the findings in [AUDIT_TEMPLATE.md](AUDIT_TEMPLATE.md)
+8. Combine the findings in [AUDIT_TEMPLATE.md](AUDIT_TEMPLATE.md), and run the self-check on all of them
 9. `safe-seo-remediation`, with [REMEDIATION_TEMPLATE.md](REMEDIATION_TEMPLATE.md)
 10. `seo-monitoring`, with [MONITORING_TEMPLATE.md](MONITORING_TEMPLATE.md)
 

@@ -16,6 +16,7 @@ Open an issue with the file, the sentence, the official page that contradicts it
 - Keep `SKILL.md` practical and under 500 lines. Put detail in `references/`.
 - Keep all sections. The validator checks them.
 - Cite a source ID for each rule. Say so when something is only a suggestion.
+- Edit the self-check files in `shared/`, then run `python3 scripts/build_registry.py`. The copies in the skills are generated.
 - Never add tactics that break the policies in the registry.
 - Use placeholders such as example.com. No client data, keys or private URLs.
 
@@ -23,6 +24,7 @@ Open an issue with the file, the sentence, the official page that contradicts it
 
 ```bash
 python3 scripts/validate_skills.py
+python3 -m unittest discover tests
 ```
 
-If you use Claude Code, also run `claude plugin validate .` and try the skill on a real question.
+If you use Claude Code, also run `claude plugin validate .` and try the skill on the prompts in [VALIDATION.md](VALIDATION.md).

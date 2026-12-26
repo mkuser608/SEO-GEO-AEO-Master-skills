@@ -2,9 +2,9 @@
 name: seo-monitoring
 description: Monitors search and AI visibility after changes, detects regressions and diagnoses traffic drops using baselines, Search Console, Bing Webmaster Tools, analytics and logs. Use when asked why traffic fell, to set up SEO monitoring, to compare before and after a release, to track ChatGPT, Copilot or AI Overviews referrals, or to report SEO results.
 license: MIT
-compatibility: Needs exports or access to Search Console, Bing Webmaster Tools, analytics or logs.
+compatibility: Needs exports or access to Search Console, Bing Webmaster Tools, analytics or logs. The self-check script needs Python 3.9 or later.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # SEO monitoring
@@ -76,6 +76,27 @@ Follow the order, and stop when the evidence is clear.
 
 Attach the table of key URLs, and note releases and updates on the chart.
 
+## Self-check
+
+Do this before showing any result. It takes minutes and removes most wrong conclusions.
+
+1. Write the conclusions to a file and test them again, following [references/self-check.md](references/self-check.md):
+   ```bash
+   python3 scripts/verify_findings.py findings.json
+   ```
+2. Drop what is not reproduced. Lower the confidence of what could not be tested.
+3. Try to disprove what is left:
+
+| Before you say | Rule out |
+| :- | :- |
+| "Traffic fell" | The last days are incomplete, a holiday moved, or tracking changed |
+| "A page or template lost clicks" | The total is so small that a few clicks explain it. Give absolute numbers |
+| "The update caused it" | It only overlaps in time. Look at which pages and queries moved |
+| "Our release helped" | Similar pages that did not change moved as well |
+| "AI answers took the clicks" | Impressions fell too, which points to ranking, indexing or demand |
+
+4. End with the self-check line, including what you could not check.
+
 ## Validation
 
 - Comparison periods have equal length and the same weekdays.
@@ -101,4 +122,5 @@ Attach the table of key URLs, and note releases and updates on the chart.
 ## References
 
 - [metrics.md](references/metrics.md): what to record, where it lives, alert levels and AI referrals
+- [self-check.md](references/self-check.md): how to test findings again before reporting
 - [sources.md](references/sources.md): the official page behind each source ID used in this skill

@@ -13,4 +13,5 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 scripts/validate_skills.py
-      - run: python3 -m compileall -q scripts .claude/skills
+      - run: python3 -m compileall -q scripts shared tests .claude/skills
+      - run: python3 -m unittest discover tests

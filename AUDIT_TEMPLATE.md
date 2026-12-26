@@ -7,6 +7,7 @@
 - **Overall state:** one or two sentences
 - **Most urgent:** up to three items, with IDs
 - **Best opportunities:** up to three
+- **Self-check:** findings tested, reproduced, dropped, lowered
 - **Not checked:** missing access or data, and what that prevents us from saying
 
 ## 2. Scope and method

@@ -2,9 +2,9 @@
 name: domain-authority
 description: Evaluates a site's real authority and link profile, and finds legitimate ways to earn links and mentions. Use for backlink audits, lost links, competitor link research, digital PR and outreach ideas, toxic link or disavow questions, link scheme checks, or requests to raise Domain Authority.
 license: MIT
-compatibility: Needs backlink data from Search Console, Bing Webmaster Tools or a third-party tool. Web access is needed to inspect links.
+compatibility: Needs backlink data from Search Console, Bing Webmaster Tools or a third-party tool. Web access is needed to inspect links. The self-check script needs Python 3.9 or later.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Domain authority and link profile
@@ -65,6 +65,27 @@ Google's conditions (`G-32`) are both of these: a considerable number of spammy,
 5. Opportunities: who, why they would care, which asset, who does it, effort
 6. Disavow verdict with the reason
 
+## Self-check
+
+Do this before showing any result. It takes minutes and removes most wrong findings.
+
+1. Write the findings to a file and test them again, following [references/self-check.md](references/self-check.md):
+   ```bash
+   python3 scripts/verify_findings.py findings.json
+   ```
+2. Drop what is not reproduced. Lower the confidence of what could not be tested.
+3. Try to disprove what is left:
+
+| Before you say | Rule out |
+| :- | :- |
+| "Toxic link" | A vendor score is the only evidence |
+| "Link network" | The sites share a host or a common theme and nothing else. Look for owners, templates and anchors together |
+| "Lost link" | The linking page moved, or refused your request. Open it in a browser |
+| "Links caused the drop" | You have not ruled out technical, content and demand causes |
+| "They would link to us" | You cannot name what their readers gain |
+
+4. End with the self-check line, including what you could not check.
+
 ## Validation
 
 - Every link called artificial has evidence beyond a metric.
@@ -91,4 +112,5 @@ Google's conditions (`G-32`) are both of these: a considerable number of spammy,
 ## References
 
 - [link-evaluation.md](references/link-evaluation.md): classification, outreach ideas and disavow format
+- [self-check.md](references/self-check.md): how to test findings again before reporting
 - [sources.md](references/sources.md): the official page behind each source ID used in this skill

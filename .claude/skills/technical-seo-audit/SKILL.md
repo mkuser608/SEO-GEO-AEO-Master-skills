@@ -4,7 +4,7 @@ description: Performs an evidence-based technical SEO audit covering crawling, i
 license: MIT
 compatibility: Needs web access to the audited site. The optional script needs Python 3.9 or later. A browser is needed to check rendering.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Technical SEO audit
@@ -42,7 +42,7 @@ Work in this order, because a failure early on makes later checks meaningless.
 4. **Host and URL variants.** Test http and https, www and non-www, trailing slash, letter case and a tracking parameter. Each should reach one canonical URL in one hop.
 5. **robots.txt and sitemaps.** Apply [references/checks.md](references/checks.md) sections 2 and 3. Read the live file, because a CDN may add rules to it (`C-03`).
 6. **Canonicals and duplicates.** Compare the raw HTML, rendered HTML, headers and sitemap. Look for parameters, filters and near-identical templates.
-7. **Error handling.** Request a nonexistent URL on every template. Expect 404 or 410, not 200 with an error message.
+7. **Error handling.** Request a nonexistent URL on every template. Expect 404 or 410, not 200 with an error message. A streamed page may answer 200 with `noindex`: report that separately and as less severe.
 8. **Rendering.** Compare raw and rendered HTML with [references/rendering-and-performance.md](references/rendering-and-performance.md).
 9. **Internal links.** Compare sitemap URLs with crawled links. A URL in the sitemap with no internal link is an orphan.
 10. **Pagination and filters.** Check that deeper items are reachable and that filter URLs do not multiply without limit (`G-22`, `G-40`).
@@ -75,6 +75,29 @@ A summary of at most ten lines, then findings in this form:
 
 Severity: **P0** blocks access, rendering or indexing of important pages. **P1** is a significant quality or architecture problem. **P2** is a meaningful improvement. **P3** is optional. The repository's `AUDIT_TEMPLATE.md` holds the full report.
 
+## Self-check
+
+Do this before showing any result. It takes minutes and removes most wrong findings.
+
+1. Write the findings to a file and test them again, following [references/self-check.md](references/self-check.md):
+   ```bash
+   python3 scripts/verify_findings.py findings.json
+   ```
+2. Drop what is not reproduced. Lower the confidence of what could not be tested.
+3. Try to disprove what is left:
+
+| Before you say | Rule out |
+| :- | :- |
+| "Google cannot see this content" | The rendered page has it. Raw HTML alone does not settle this |
+| "The site blocks crawlers" from a 403 | The firewall refused your script. Real crawlers may pass |
+| "noindex is a mistake" | The page is a login, cart, internal search, thank-you or filter page |
+| "Canonical is wrong" | It differs only by an empty path or letter case in the host, or the page is a deliberate duplicate |
+| "Missing pages return 200" | The framework streams, and the page carries noindex. That is a smaller problem than a soft 404 without it |
+| "Orphan page" | It is linked from a page, menu or paginated list you did not crawl |
+| "This is why it is not indexed" | You have no URL Inspection result. Call it a possible cause |
+
+4. End with the self-check line, including what you could not check.
+
 ## Validation
 
 - Every finding can be reproduced from the evidence given.
@@ -101,4 +124,5 @@ Severity: **P0** blocks access, rendering or indexing of important pages. **P1**
 
 - [checks.md](references/checks.md): every check, how to run it, and what passes
 - [rendering-and-performance.md](references/rendering-and-performance.md): JavaScript SEO and Core Web Vitals
+- [self-check.md](references/self-check.md): how to test findings again before reporting
 - [sources.md](references/sources.md): the official page behind each source ID used in this skill

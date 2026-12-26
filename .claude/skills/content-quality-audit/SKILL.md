@@ -2,9 +2,9 @@
 name: content-quality-audit
 description: Evaluates whether pages are useful, original and trustworthy, and finds thin, duplicate, doorway, scaled, outdated or cannibalizing content. Use for content audits, location or programmatic page reviews, pruning or consolidation decisions, E-E-A-T questions, search intent and topical coverage analysis, or after a core update loss.
 license: MIT
-compatibility: Works best with web access and Search Console data.
+compatibility: Works best with web access and Search Console data. The self-check script needs Python 3.9 or later.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Content quality audit
@@ -66,6 +66,28 @@ Without performance and link data, REMOVE and REDIRECT are not available. Use IN
 
 Then the three to five changes that matter most, content gaps, and what could not be judged.
 
+## Self-check
+
+Do this before showing any result. It takes minutes and removes most wrong page decisions.
+
+1. Write the page decisions to a file and test them again, following [references/self-check.md](references/self-check.md):
+   ```bash
+   python3 scripts/verify_findings.py findings.json
+   ```
+2. Drop what is not reproduced. Lower the confidence of what could not be tested.
+3. Try to disprove what is left:
+
+| Before you say | Rule out |
+| :- | :- |
+| "Thin page" | It is short because the task is small, and it finishes the task |
+| "Duplicate content" | You compared menus and footers. Compare the main text only, and quote what matches |
+| "Doorway page" | It leads to real local stock, prices or staff. Check the definition in `G-02` feature by feature |
+| "Cannibalization" | The two URLs serve different intents, or trade places only on a few impressions |
+| "No value, remove it" | You have no 12 months of clicks and links. The answer is INVESTIGATE |
+| "Written by AI" | You cannot know, and it is not the test. Judge the value |
+
+4. End with the self-check line, including what you could not check.
+
 ## Validation
 
 - A second reader could reach the same action from the evidence shown.
@@ -93,4 +115,5 @@ Then the three to five changes that matter most, content gaps, and what could no
 
 - [quality-signals.md](references/quality-signals.md): questions and policy tests
 - [location-pages.md](references/location-pages.md): city, area and listing pages
+- [self-check.md](references/self-check.md): how to test findings again before reporting
 - [sources.md](references/sources.md): the official page behind each source ID used in this skill

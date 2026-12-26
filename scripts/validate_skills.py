@@ -15,7 +15,7 @@ EXPECTED = {
     "seo-policy-research", "technical-seo-audit", "ai-search-visibility", "content-quality-audit", "structured-data",
     "nextjs-seo-engineering", "domain-authority", "safe-seo-remediation", "seo-monitoring",
 }
-SECTIONS = ["When to use", "Scope", "Inputs", "Procedure", "Policy references", "Output", "Validation",
+SECTIONS = ["When to use", "Scope", "Inputs", "Procedure", "Policy references", "Output", "Self-check", "Validation",
             "Common failures", "Safety", "References"]
 FIELDS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")

@@ -146,6 +146,13 @@ def jsonld_types(node):
     return found + [t for value in node.values() for t in jsonld_types(value)]
 
 
+def comparable(url):
+    """The same URL in one spelling: an empty path is "/", and scheme and host ignore case."""
+    parts = urllib.parse.urlsplit(url)
+    return parts._replace(scheme=parts.scheme.lower(), netloc=parts.netloc.lower(),
+                          path=parts.path or "/", fragment="").geturl()
+
+
 def clean(text):
     return re.sub(r"\s+", " ", text or "").strip()
 
@@ -168,7 +175,7 @@ def probe(url):
     header_robots = headers.get_all("X-Robots-Tag") or []
     out["x_robots_tag"] = header_robots
     if "html" not in out["content_type"]:
-        if any("noindex" in h.lower() for h in header_robots):
+        if any(re.search(r"\b(noindex|none)\b", h, re.I) for h in header_robots):
             note("noindex in the X-Robots-Tag header")
         return out
 
@@ -200,7 +207,7 @@ def probe(url):
     })
 
     directives = " ".join(page.robots + header_robots).lower()
-    if "noindex" in directives:
+    if re.search(r"\b(noindex|none)\b", directives):
         note("noindex is present")
     if "nosnippet" in directives or re.search(r"max-snippet:\s*0\b", directives):
         note("snippets are disabled, which also limits use in Google AI features")
@@ -216,9 +223,9 @@ def probe(url):
         note("no h1 in the raw HTML")
     if not canonicals:
         note("no canonical in the raw HTML")
-    elif len(set(canonicals)) > 1:
+    elif len({comparable(c) for c in canonicals}) > 1:
         note("conflicting canonical elements")
-    elif canonicals[0] != final:
+    elif comparable(canonicals[0]) != comparable(final):
         note(f"canonical points to another URL: {canonicals[0]}")
     if page.canonicals and not page.canonicals[0].strip().lower().startswith(("http://", "https://")):
         note("canonical is not an absolute URL")
@@ -291,13 +298,14 @@ def main():
                     print(f"  {key:16}{r[key]}")
             for finding in r["findings"] or ["nothing flagged"]:
                 print(f"  - {finding}")
-        titles = {}
-        for r in results:
-            if r.get("title"):
-                titles.setdefault(r["title"], []).append(r["final_url"])
-        for title, pages in titles.items():
-            if len(set(pages)) > 1:
-                print(f"\nSame title on {len(set(pages))} URLs: {title}")
+        for field in ("title", "description"):
+            pages = {}
+            for r in results:
+                if r.get(field):
+                    pages.setdefault(r[field], set()).add(r["final_url"])
+            for value, urls_with_it in pages.items():
+                if len(urls_with_it) > 1:
+                    print(f"\nSame {field} on {len(urls_with_it)} URLs: {value}")
     else:
         print(json.dumps(results, indent=2, ensure_ascii=False))
     return 0

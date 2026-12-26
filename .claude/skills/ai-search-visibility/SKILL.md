@@ -4,7 +4,7 @@ description: Audits and improves how AI search engines reach, read and cite a we
 license: MIT
 compatibility: Needs web access to the audited site. The optional script needs Python 3.9 or later.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # AI search visibility
@@ -63,7 +63,7 @@ Answers vary between runs, accounts and places. Choose 10 to 20 real customer qu
 
 ## Policy references
 
-`G-02` to `G-08`, `B-01` to `B-07`, `O-01` to `O-03`, `A-01`, `P-01`, `X-01` to `X-08`, `C-01` to `C-03`, `S-01`, `S-03`.
+`G-02` to `G-08`, `G-12`, `G-13`, `B-01` to `B-07`, `O-01` to `O-03`, `A-01`, `P-01`, `X-01` to `X-08`, `C-01` to `C-03`, `S-01`, `S-03`.
 
 ## Output
 
@@ -71,6 +71,29 @@ Answers vary between runs, accounts and places. Choose 10 to 20 real customer qu
 2. **Findings** with page, evidence, guideline, fix, risk and validation, like those in `technical-seo-audit`.
 3. **Citation opportunities:** question, best existing page, missing fact, who can supply it.
 4. **Baseline:** what was measured, when and how.
+
+## Self-check
+
+Do this before showing any result. It takes minutes and removes most wrong findings.
+
+1. Write the findings to a file and test them again, following [references/self-check.md](references/self-check.md):
+   ```bash
+   python3 scripts/verify_findings.py findings.json
+   ```
+2. Drop what is not reproduced. Lower the confidence of what could not be tested.
+3. Try to disprove what is left:
+
+| Before you say | Rule out |
+| :- | :- |
+| "The AI bot is blocked" | You tested the wrong token, or read a training bot as a search bot. Check the exact token and page |
+| "The bot gets in" from robots.txt | The CDN or firewall may still refuse it. Say which of the two you tested |
+| "The bot is refused" from a probe | The firewall verifies addresses, so it refused you and not the crawler |
+| "ChatGPT does not mention us" | You asked once, were signed in, or used the brand name. Sample again without it |
+| "This change will get us cited" | No platform in the registry publishes a citation formula. State what the change makes possible, not a result |
+| "Google-Extended, llms.txt or schema fixes AI Overviews" | The registry says otherwise. Read `G-03` and `G-04` again |
+| "We got cited because of the change" | Answers vary between runs. Compare equal samples from before and after |
+
+4. End with the self-check line, including what you could not check.
 
 ## Validation
 
@@ -99,4 +122,5 @@ Answers vary between runs, accounts and places. Choose 10 to 20 real customer qu
 
 - [crawler-policies.md](references/crawler-policies.md): tokens, purposes, and ready-made robots.txt policies
 - [cdn-and-waf.md](references/cdn-and-waf.md): testing and allowing crawlers at the edge
+- [self-check.md](references/self-check.md): how to test findings again before reporting
 - [sources.md](references/sources.md): the official page behind each source ID used in this skill

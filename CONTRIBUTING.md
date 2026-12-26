@@ -17,6 +17,7 @@ Open an issue with the file, the sentence, the official page that contradicts it
 - Keep all sections. The validator checks them.
 - Cite a source ID for each rule. Say so when something is only a suggestion.
 - Edit the self-check files in `shared/`, then run `python3 scripts/build_registry.py`. The copies in the skills are generated.
+- In the segment playbooks, put a line under Official only if a source ID supports it. Everything else goes under Ideas to test.
 - Never add tactics that break the policies in the registry.
 - Use placeholders such as example.com. No client data, keys or private URLs.
 

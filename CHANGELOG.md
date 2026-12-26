@@ -2,6 +2,13 @@
 
 Dates are when this repository changed. Policy dates are in [SOURCE_REGISTRY.md](SOURCE_REGISTRY.md).
 
+## 1.2.0, 2026-12-26
+
+- New skill `segment-growth`: customers, competitors, advantages and a growth plan for one industry
+- Playbooks for ten segments, with official guidance kept apart from ideas to test
+- `find_opportunities.py` reads a Search Console export and compares a site only with itself
+- 11 new sources, on local ranking, Business Profile rules, reviews, ecommerce, ranking systems, Search Console data, jobs and Discover
+
 ## 1.1.0, 2026-12-26
 
 - Every skill has a Self-check section with the usual mistakes to rule out

@@ -1,15 +1,15 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="SEO, GEO and AEO Master Skills: nine skills that teach your AI agent to audit, fix and monitor search visibility" width="100%">
+  <img src="assets/banner.svg" alt="SEO, GEO and AEO Master Skills: ten skills that teach your AI agent to audit, fix, grow and monitor search visibility" width="100%">
 </p>
 
 <p align="center">
   <a href="https://github.com/mkuser608/SEO-GEO-AEO-Master-skills/actions/workflows/validate.yml"><img src="https://github.com/mkuser608/SEO-GEO-AEO-Master-skills/actions/workflows/validate.yml/badge.svg" alt="Validation status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-f2b84b" alt="MIT license"></a>
-  <a href="SOURCE_REGISTRY.md"><img src="https://img.shields.io/badge/sources-78%20dated-1b382d" alt="78 dated sources"></a>
+  <a href="SOURCE_REGISTRY.md"><img src="https://img.shields.io/badge/sources-89%20dated-1b382d" alt="89 dated sources"></a>
   <a href="https://agentskills.io/specification"><img src="https://img.shields.io/badge/format-Agent%20Skills-1b382d" alt="Agent Skills format"></a>
 </p>
 
-Ask an AI agent for SEO help and you often get advice from three years ago. These nine skills make it check the official page first, show evidence for every finding, and ask before it touches anything risky.
+Ask an AI agent for SEO help and you often get advice from three years ago. These ten skills make it check the official page first, show evidence for every finding, and ask before it touches anything risky.
 
 They work in Claude Code, Codex and other tools that read the open [Agent Skills](https://agentskills.io/specification) format.
 
@@ -56,9 +56,11 @@ Ask in plain words. The agent picks the skill.
 
 > Are my city pages doorway pages? Here are ten of them.
 
+> We rent PG rooms in Pune. Here is our Search Console export. Where can we realistically do better than the big portals?
+
 > Our traffic fell 30% last month. Find out why before suggesting fixes.
 
-## The nine skills
+## The ten skills
 
 | Skill | What you get |
 | :- | :- |
@@ -69,6 +71,7 @@ Ask in plain words. The agent picks the skill.
 | [structured-data](.claude/skills/structured-data/SKILL.md) | JSON-LD that matches the page, and no promises about retired rich results |
 | [nextjs-seo-engineering](.claude/skills/nextjs-seo-engineering/SKILL.md) | Fixes for metadata, soft 404s, sitemaps and rendering in Next.js |
 | [domain-authority](.claude/skills/domain-authority/SKILL.md) | An honest link review, and ways to earn links |
+| [segment-growth](.claude/skills/segment-growth/SKILL.md) | A growth plan for your own industry, from your data, your customers and your real advantages |
 | [safe-seo-remediation](.claude/skills/safe-seo-remediation/SKILL.md) | Fixes with a baseline, approval gate, redirect map and rollback |
 | [seo-monitoring](.claude/skills/seo-monitoring/SKILL.md) | Regression checks, and a method for diagnosing traffic drops |
 
@@ -78,9 +81,16 @@ Unsure where to start? The [skills index](SKILLS_INDEX.md) matches problems to s
 flowchart LR
     R[Policy research] --> A[Audit: technical, AI search, content, schema, links]
     A --> F[Safe remediation]
-    F --> M[Monitoring]
+    F --> G[Segment growth]
+    G --> M[Monitoring]
     M -- something changed --> A
 ```
+
+## Growing in your own segment
+
+Fixing faults removes what holds a site back. Growing takes a reason to choose you. The [segment-growth](.claude/skills/segment-growth/SKILL.md) skill looks for that reason in your Search Console data, your customers' questions and the live results.
+
+It has [playbooks](.claude/skills/segment-growth/references/segment-playbooks.md) for rentals and PGs, local businesses, services that travel, online shops, software, publishers, jobs, health and finance, education, and hotels. Each one keeps official guidance apart from ideas to test, so you always know which is which.
 
 ## Is your SEO advice still true?
 
@@ -97,7 +107,7 @@ Checked against official pages on 26 December 2026.
 
 There are more in [outdated advice](.claude/skills/seo-policy-research/references/outdated-advice.md).
 
-## Three scripts you can run on their own
+## Four scripts you can run on their own
 
 They need Python 3.9 or later and nothing else. They only read.
 
@@ -107,6 +117,9 @@ python3 .claude/skills/ai-search-visibility/scripts/check_ai_crawlers.py https:/
 
 # Status, redirects, canonical, robots, schema and content of any page
 python3 .claude/skills/technical-seo-audit/scripts/seo_probe.py https://example.com/
+
+# Where are the opportunities in a Search Console export?
+python3 .claude/skills/segment-growth/scripts/find_opportunities.py Queries.csv --brand "your brand"
 
 # Is an SEO report true? Tests every finding again. Start with --example
 python3 .claude/skills/technical-seo-audit/scripts/verify_findings.py findings.json
@@ -123,7 +136,7 @@ GPTBot               OpenAI               BLOCKED     GPTBot               train
 
 ## How these skills behave
 
-- **Official pages first.** Every rule points to one of [78 sources](SOURCE_REGISTRY.md), each with its page date and the date it was checked.
+- **Official pages first.** Every policy claim points to one of [89 sources](SOURCE_REGISTRY.md), each with its page date and the date it was checked.
 - **They check their own work.** Before reporting, each skill tests its findings again with a script and drops what does not reproduce. See [how to validate the skills](VALIDATION.md).
 - **Evidence or it is not a finding.** URL, observation, guideline, impact, fix, risk and how to validate.
 - **No promises.** Nobody can guarantee rankings, indexing or AI citations.
@@ -133,7 +146,7 @@ GPTBot               OpenAI               BLOCKED     GPTBot               train
 ## What is in the repository
 
 ```text
-.claude/skills/            nine skills, each with SKILL.md and references/
+.claude/skills/            ten skills, each with SKILL.md and references/
 SKILLS_INDEX.md            which skill for which problem
 SOURCE_REGISTRY.md         every source, with date and status
 AUDIT_TEMPLATE.md          audit report
@@ -152,7 +165,7 @@ tests/                     script tests on a local site with planted faults
 
 **Do I need paid SEO tools?** No. Search Console and Bing Webmaster Tools are free and make the audits far better. Link analysis needs link data from somewhere.
 
-**Will this get me to number one?** No tool can promise that. These skills find and fix real problems.
+**Will this get me to number one?** No tool can promise that. These skills find and fix real problems, and help you plan content and proof worth ranking. The rest depends on your product, your competitors and the work you put in.
 
 **How do I keep it current?** Ask your agent: "Use seo-policy-research to check for changes since the registry date."
 

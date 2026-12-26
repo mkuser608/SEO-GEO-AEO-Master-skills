@@ -4,7 +4,7 @@ description: Researches and verifies current official SEO and AI-search guidelin
 license: MIT
 compatibility: Needs web access to check live documentation. The optional script needs Python 3.9 or later.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # SEO policy research

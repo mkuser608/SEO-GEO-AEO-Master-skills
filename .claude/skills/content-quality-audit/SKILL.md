@@ -4,7 +4,7 @@ description: Evaluates whether pages are useful, original and trustworthy, and f
 license: MIT
 compatibility: Works best with web access and Search Console data. The self-check script needs Python 3.9 or later.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Content quality audit
@@ -19,7 +19,7 @@ Decide, page by page or template by template, what to keep, improve, merge or re
 
 ## Scope
 
-Covers usefulness, originality, accuracy, trust, intent and overlap. It recommends actions and does not carry them out. Removal, redirects and noindex go through `safe-seo-remediation`.
+Covers usefulness, originality, accuracy, trust, intent and overlap. It recommends actions and does not carry them out. Removal, redirects and noindex go through `safe-seo-remediation`. To plan what to build next, use `segment-growth`.
 
 ## Inputs
 

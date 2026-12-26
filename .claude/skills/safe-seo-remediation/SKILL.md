@@ -4,7 +4,7 @@ description: Turns SEO audit findings into prioritized, reversible changes with 
 license: MIT
 compatibility: Making code changes needs repository access and git. Validation needs web access to a preview or production host. The self-check script needs Python 3.9 or later.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Safe SEO remediation

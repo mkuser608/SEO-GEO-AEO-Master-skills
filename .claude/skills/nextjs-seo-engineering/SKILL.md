@@ -4,7 +4,7 @@ description: Inspects and fixes SEO in Next.js code, including generateMetadata,
 license: MIT
 compatibility: Needs the site's repository. Building and testing need Node.js and the project's package manager. The self-check script needs Python 3.9 or later.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Next.js SEO engineering

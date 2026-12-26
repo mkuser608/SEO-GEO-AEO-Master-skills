@@ -4,7 +4,7 @@ description: Audits and improves how AI search engines reach, read and cite a we
 license: MIT
 compatibility: Needs web access to the audited site. The optional script needs Python 3.9 or later.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # AI search visibility
@@ -45,7 +45,7 @@ Covers crawler access, snippet and grounding controls, clarity of facts, entity 
    - Names, addresses, prices and dates are the same across the site and its public profiles.
    - Claims have a visible source, a date or first-hand evidence.
    - The page covers one topic, and its title says which.
-8. **Look for a reason to be cited.** List what the site knows first-hand that others do not: own data, prices, photos, inspections, local detail, expert review. If there is nothing, that is the main finding.
+8. **Look for a reason to be cited.** List what the site knows first-hand that others do not: own data, prices, photos, inspections, local detail, expert review. If there is nothing, that is the main finding, and `segment-growth` helps to plan what to add.
 9. **Measure.** Set a baseline with the reports in step 5's accounts, plus analytics referrals. Then sample real questions, as described below.
 
 ### Sampling AI answers

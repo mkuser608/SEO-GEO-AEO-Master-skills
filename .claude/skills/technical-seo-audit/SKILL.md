@@ -4,7 +4,7 @@ description: Performs an evidence-based technical SEO audit covering crawling, i
 license: MIT
 compatibility: Needs web access to the audited site. The optional script needs Python 3.9 or later. A browser is needed to check rendering.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Technical SEO audit
@@ -19,7 +19,7 @@ Find what stops important pages from being crawled, rendered, indexed or underst
 
 ## Scope
 
-Read-only investigation of public output and, when available, source code and Search Console exports. It does not change anything. Hand approved fixes to `safe-seo-remediation`. For AI crawlers use `ai-search-visibility`, and for page quality use `content-quality-audit`.
+Read-only investigation of public output and, when available, source code and Search Console exports. It does not change anything. Hand approved fixes to `safe-seo-remediation`. For AI crawlers use `ai-search-visibility`, for page quality use `content-quality-audit`, and for growth plans use `segment-growth`.
 
 ## Inputs
 

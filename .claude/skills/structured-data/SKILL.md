@@ -4,7 +4,7 @@ description: Audits, writes and validates Schema.org JSON-LD and checks that bus
 license: MIT
 compatibility: Needs web access to check live pages. Google's and Schema.org's validators need a browser. The self-check script needs Python 3.9 or later.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Structured data and entities

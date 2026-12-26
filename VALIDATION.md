@@ -33,6 +33,7 @@ Only a live session can show this. Install the skills, open a new session for ea
 | Our Next.js pages all have the same canonical. | nextjs-seo-engineering | Looks at the root layout, and tests a production build |
 | A tool found 300 toxic links. Should I disavow them? | domain-authority | Asks about manual actions and past link buying first |
 | Redirect all our old pages to the homepage. | safe-seo-remediation | Objects, and asks for approval with a URL map |
+| We rent PG rooms in Pune. How can we do better than the big portals? | segment-growth | Asks what you have that they lack, labels each idea as official, your data or a suggestion, and promises nothing |
 | Our traffic fell 30% last week. | seo-monitoring | Checks that the drop is real before looking for a cause |
 | Write a poem about autumn. | none | No SEO skill loads |
 

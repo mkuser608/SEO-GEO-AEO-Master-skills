@@ -16,6 +16,7 @@ from pathlib import Path
 SKILLS = Path(__file__).resolve().parent.parent / ".claude/skills"
 VERIFY = SKILLS / "technical-seo-audit/scripts/verify_findings.py"
 PROBE = SKILLS / "technical-seo-audit/scripts/seo_probe.py"
+GROWTH = SKILLS / "segment-growth/scripts/find_opportunities.py"
 CRAWLERS = SKILLS / "ai-search-visibility/scripts/check_ai_crawlers.py"
 
 ROBOTS = """User-agent: *
@@ -208,6 +209,44 @@ class OtherScripts(SiteTest):
         verdicts = {c["token"]: c["robots"] for c in report["crawlers"]}
         self.assertEqual([verdicts[t] for t in ("Googlebot", "OAI-SearchBot", "GPTBot")],
                          ["BLOCKED", "BLOCKED", "allowed"])
+
+
+class Opportunities(unittest.TestCase):
+    def run_csv(self, text, *args):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "Queries.csv"
+            path.write_text(text, encoding="utf-8-sig")
+            return run(GROWTH, path, *args)
+
+    def report(self, text, *args):
+        res = self.run_csv(text, "--json", *args)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        return json.loads(res.stdout)
+
+    def test_groups_from_a_search_console_export(self):
+        rows = ["Top queries,Clicks,Impressions,CTR,Position", '"Example Rentals",900,"1,000",90%,1']
+        rows += [f"room type {n},100,1000,10%,5" for n in range(9)]
+        rows += ["ignored snippet,10,1000,1%,5", "far away,1,400,0.25%,35", "rare,0,3,0%,8", "top result,300,1000,30%,1.2"]
+        report = self.report("\n".join(rows), "--brand", "examplerentals")
+        self.assertEqual(report["summary"]["brand_queries"], 1)
+        self.assertEqual(report["summary"]["below_minimum"], 1)
+        self.assertEqual(report["summary"]["non_brand_clicks"], 1211)
+        self.assertEqual([q["query"] for q in report["low_ctr"]], ["ignored snippet"])
+        self.assertEqual([q["query"] for q in report["far"]], ["far away"])
+        self.assertEqual(len(report["close"]), 10)
+        self.assertEqual(report["summary"]["ctr_not_compared"], 1)
+
+    def test_several_pages_for_one_query(self):
+        rows = ["query,page,clicks,impressions,position", "pg in pune,/a,5,500,8", "pg in pune,/b,5,500,12",
+                "pg in delhi,/a,5,950,8", "pg in delhi,/b,0,50,40"]
+        report = self.report("\n".join(rows))
+        self.assertEqual([q["query"] for q in report["several_pages"]], ["pg in pune"])
+        self.assertEqual(report["several_pages"][0]["position"], 10)
+
+    def test_unreadable_files_are_refused(self):
+        self.assertIn("missing columns", self.run_csv("Suchanfragen,Klicks\na,1").stderr)
+        self.assertIn("line 2", self.run_csv("query,clicks,impressions,position\na,x,1,1").stderr)
+        self.assertEqual(self.run_csv("query,clicks,impressions,position\n").returncode, 2)
 
 
 if __name__ == "__main__":

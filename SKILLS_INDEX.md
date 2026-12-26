@@ -13,6 +13,7 @@
 | Add or repair schema markup | [structured-data](.claude/skills/structured-data/SKILL.md) | |
 | Fix SEO in Next.js code | [nextjs-seo-engineering](.claude/skills/nextjs-seo-engineering/SKILL.md) | safe-seo-remediation |
 | Review backlinks, or decide on a disavow file | [domain-authority](.claude/skills/domain-authority/SKILL.md) | |
+| Grow in your industry, find topics or beat competitors | [segment-growth](.claude/skills/segment-growth/SKILL.md) | content-quality-audit, domain-authority |
 | Change URLs, redirects, noindex or robots.txt | [safe-seo-remediation](.claude/skills/safe-seo-remediation/SKILL.md) | seo-monitoring |
 | Explain a traffic drop | [seo-monitoring](.claude/skills/seo-monitoring/SKILL.md) | technical-seo-audit |
 
@@ -27,6 +28,7 @@
 | structured-data | URLs | Writes markup for you to add | |
 | nextjs-seo-engineering | The repository | On a branch | |
 | domain-authority | A link export | No | |
+| segment-growth | What you offer, where and to whom. Better with a Search Console export | No | `find_opportunities.py` |
 | safe-seo-remediation | Findings with evidence | On a branch, after approval where needed | |
 | seo-monitoring | Search Console, Bing, analytics or logs | No | |
 
@@ -43,7 +45,8 @@ Every skill also has `verify_findings.py`, which tests findings again before the
 7. `domain-authority`, if link data exists
 8. Combine the findings in [AUDIT_TEMPLATE.md](AUDIT_TEMPLATE.md), and run the self-check on all of them
 9. `safe-seo-remediation`, with [REMEDIATION_TEMPLATE.md](REMEDIATION_TEMPLATE.md)
-10. `seo-monitoring`, with [MONITORING_TEMPLATE.md](MONITORING_TEMPLATE.md)
+10. `segment-growth`, once the urgent faults are fixed
+11. `seo-monitoring`, with [MONITORING_TEMPLATE.md](MONITORING_TEMPLATE.md)
 
 One prompt for all of it:
 

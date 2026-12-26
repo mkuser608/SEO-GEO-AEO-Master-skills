@@ -382,6 +382,94 @@ Summaries are paraphrased. Open the page before quoting it, and check its date a
 - **Audit checks:** Compare its entries with the registry's research date.
 - **Recommendation:** Start every policy refresh here.
 
+### G-47 Write high quality reviews
+
+- **URL:** https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews
+- **Updated:** 2025-12-10. **Researched:** 2026-12-26
+- **Status:** recommended. **Confidence:** high
+- **Requirements:** Evaluate from the user's point of view, with evidence of first-hand use.
+- **Prohibited:** None stated.
+- **Implementation:** Give measurements, benefits and drawbacks, comparable options and who each one suits. Explain why something is called best.
+- **Audit checks:** Look for own photos, measurements and drawbacks on review and comparison pages.
+- **Recommendation:** Quality and originality matter more than length. A ranked list needs enough content to stand on its own.
+
+### G-48 Where ecommerce data can appear on Google
+
+- **URL:** https://developers.google.com/search/docs/specialty/ecommerce/where-ecommerce-data-can-appear-on-google
+- **Updated:** 2025-12-10. **Researched:** 2026-12-26
+- **Status:** recommended. **Confidence:** high
+- **Requirements:** Product data reaches Search, Images, Lens, the Shopping tab, Business Profile and Maps in different ways.
+- **Prohibited:** None stated.
+- **Implementation:** Use structured data and Merchant Center, and link a Business Profile where there is a store.
+- **Audit checks:** List which surfaces the shop's data reaches today.
+- **Recommendation:** Also share reviews, clear return and shipping policies, category descriptions and support contacts.
+
+### G-49 Ecommerce site structure
+
+- **URL:** https://developers.google.com/search/docs/specialty/ecommerce/help-google-understand-your-ecommerce-site-structure
+- **Updated:** 2025-12-10. **Researched:** 2026-12-26
+- **Status:** recommended. **Confidence:** high
+- **Requirements:** Pages must be reachable through links from menus to categories, subcategories and products.
+- **Prohibited:** None stated.
+- **Implementation:** Use real links. Link best sellers from the home page and from related content.
+- **Audit checks:** Find products reachable only through the search box.
+- **Recommendation:** More internal links to a page suggest that it matters more within the site.
+
+### G-50 Guide to Google Search ranking systems
+
+- **URL:** https://developers.google.com/search/docs/appearance/ranking-systems-guide
+- **Updated:** 2026-12-01. **Researched:** 2026-12-26
+- **Status:** recommended. **Confidence:** high
+- **Requirements:** Ranking works mainly at page level, and some site-wide signals contribute.
+- **Prohibited:** None stated.
+- **Implementation:** None. The page explains systems and does not give instructions.
+- **Audit checks:** Use it to test claims about how ranking works.
+- **Recommendation:** Names systems for original content, reviews, links, freshness where a query needs it, and local news. Credit for domain names that exactly match a search is limited. Usually no more than two results come from one site.
+
+### G-51 Performance report: common tasks (Search Console Help)
+
+- **URL:** https://support.google.com/webmasters/answer/17010961
+- **Updated:** not shown. **Researched:** 2026-12-26
+- **Status:** recommended. **Confidence:** high
+- **Requirements:** Separate branded from non-branded queries before judging growth.
+- **Prohibited:** None stated.
+- **Implementation:** For pages with a low click rate, revise the title, description or content to fit the queries that show them.
+- **Audit checks:** Sort pages by click rate, and compare similar periods.
+- **Recommendation:** Google advises watching clicks and impressions more than position. The effect of one page change is hard to isolate.
+
+### G-52 Performance report: dimensions and data groupings (Search Console Help)
+
+- **URL:** https://support.google.com/webmasters/answer/17011259
+- **Updated:** not shown. **Researched:** 2026-12-26
+- **Status:** recommended. **Confidence:** high
+- **Requirements:** Query tables show only the most important rows, and rare queries are hidden for privacy.
+- **Prohibited:** None stated.
+- **Implementation:** Use complete days. For all rows, use the bulk data export.
+- **Audit checks:** State the export's period and limits.
+- **Recommendation:** The branded filter can be wrong and is missing for small sites.
+
+### G-53 Job posting structured data
+
+- **URL:** https://developers.google.com/search/docs/appearance/structured-data/job-posting
+- **Updated:** 2026-09-08. **Researched:** 2026-12-26
+- **Status:** mandatory. **Confidence:** high
+- **Requirements:** Markup only on a page with one job. Title, description, date, organization and location are required, with an exception for remote jobs.
+- **Prohibited:** Expired or misleading jobs, disguised ads, asking applicants to pay, and markup on list pages.
+- **Implementation:** Remove an expired job with a past validThrough, a 404 or 410, or by taking out the markup.
+- **Audit checks:** Sample closed jobs and check that they are gone.
+- **Recommendation:** Delays in removing expired jobs can lead to a manual action.
+
+### G-54 Get on Discover
+
+- **URL:** https://developers.google.com/search/docs/appearance/google-discover
+- **Updated:** 2026-12-01. **Researched:** 2026-12-26
+- **Status:** recommended. **Confidence:** high
+- **Requirements:** Indexed content that follows the Discover policies is eligible without special markup.
+- **Prohibited:** Clickbait, exaggerated titles or images, and sensationalism.
+- **Implementation:** Use large, relevant images at least 1200 px wide, and allow large previews.
+- **Audit checks:** Check image size, max-image-preview and headlines.
+- **Recommendation:** Discover traffic is less dependable than Search traffic. Treat it as extra.
+
 ## Google crawling infrastructure
 
 ### G-21 Crawl budget management
@@ -475,6 +563,39 @@ Summaries are paraphrased. Open the page before quoting it, and check its date a
 - **Implementation:** Sales or leasing offices can be eligible.
 - **Audit checks:** Check eligibility before recommending a profile per property.
 - **Recommendation:** Do not create profiles for places the business cannot represent.
+
+### G-44 Tips to improve your local ranking
+
+- **URL:** https://support.google.com/business/answer/7091
+- **Updated:** not shown. **Researched:** 2026-12-26
+- **Status:** recommended. **Confidence:** high
+- **Requirements:** Local results depend mainly on relevance, distance and prominence.
+- **Prohibited:** Paying or asking Google for a better local ranking is not possible.
+- **Implementation:** Verify the profile, complete and correct the information and hours, choose the right category, answer reviews, add photos.
+- **Audit checks:** Compare profile details with the site and with reality.
+- **Recommendation:** More reviews and positive ratings can help local ranking, and so can links to the business. Distance cannot be optimized.
+
+### G-45 Guidelines for representing your business
+
+- **URL:** https://support.google.com/business/answer/3038177
+- **Updated:** not shown. **Researched:** 2026-12-26
+- **Status:** mandatory. **Confidence:** high
+- **Requirements:** Use the real-world name, a precise address and the fewest, most specific categories. One profile per location.
+- **Prohibited:** Keywords, places or taglines added to the name. P.O. boxes, and rented mailing addresses where the business does not operate.
+- **Implementation:** A service-area business has one profile for its central office and hides the address if customers are not served there. The area should stay within about two hours of driving.
+- **Audit checks:** Check name, address type, categories and duplicate profiles.
+- **Recommendation:** Practitioners who deal with the public can have their own profile under set conditions.
+
+### G-46 Prohibited and restricted content (reviews)
+
+- **URL:** https://support.google.com/business/answer/7400114
+- **Updated:** not shown. **Researched:** 2026-12-26
+- **Status:** mandatory. **Confidence:** high
+- **Requirements:** Reviews must reflect a real experience.
+- **Prohibited:** Paying or giving discounts for reviews, asking only happy customers, discouraging negative reviews, staff review quotas, pressure to review on the premises.
+- **Implementation:** Ask every customer in the same way, with a link or QR code and no reward.
+- **Audit checks:** Ask how reviews are requested, and by whom.
+- **Recommendation:** Asking for genuine reviews is allowed.
 
 ## Web and agents
 

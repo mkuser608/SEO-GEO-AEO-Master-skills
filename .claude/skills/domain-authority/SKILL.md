@@ -4,7 +4,7 @@ description: Evaluates a site's real authority and link profile, and finds legit
 license: MIT
 compatibility: Needs backlink data from Search Console, Bing Webmaster Tools or a third-party tool. Web access is needed to inspect links. The self-check script needs Python 3.9 or later.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Domain authority and link profile
@@ -19,7 +19,7 @@ Judge links by why they exist, keep the good ones, and earn new ones by being wo
 
 ## Scope
 
-Links, mentions, reputation and outreach planning. It does not send outreach, buy anything or submit a disavow file.
+Links, mentions, reputation and outreach planning. For growth beyond links, use `segment-growth`. This skill does not send outreach, buy anything or submit a disavow file.
 
 ## Inputs
 

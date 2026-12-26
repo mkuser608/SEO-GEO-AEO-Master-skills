@@ -14,6 +14,7 @@ SKILLS = ROOT / ".claude/skills"
 EXPECTED = {
     "seo-policy-research", "technical-seo-audit", "ai-search-visibility", "content-quality-audit", "structured-data",
     "nextjs-seo-engineering", "domain-authority", "safe-seo-remediation", "seo-monitoring",
+    "segment-growth",
 }
 SECTIONS = ["When to use", "Scope", "Inputs", "Procedure", "Policy references", "Output", "Self-check", "Validation",
             "Common failures", "Safety", "References"]
@@ -79,6 +80,20 @@ def check_links():
     return errors
 
 
+def check_playbooks():
+    """Under Official, every line needs a source. Under Ideas to test, no line may claim one."""
+    errors, kind = [], None
+    path = SKILLS / "segment-growth/references/segment-playbooks.md"
+    for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if line.startswith(("**", "#")):
+            kind = line.strip("*") if line in ("**Official**", "**Ideas to test**") else None
+        elif line.startswith("- ") and kind:
+            cited = re.search(r"`[A-Z]-\d{2}`", line) is not None
+            if cited != (kind == "Official"):
+                errors.append(f"line {n}: {'needs a source' if kind == 'Official' else 'is sourced, so move it'}")
+    return errors
+
+
 def main():
     failed = False
     found = {p.parent.name for p in SKILLS.glob("*/SKILL.md")}
@@ -95,6 +110,11 @@ def main():
     failed |= bool(links)
     print(f"{'FAIL' if links else 'ok  '} relative links")
     for e in links:
+        print(f"       {e}")
+    playbooks = check_playbooks()
+    failed |= bool(playbooks)
+    print(f"{'FAIL' if playbooks else 'ok  '} playbooks keep official guidance apart from ideas")
+    for e in playbooks:
         print(f"       {e}")
     registry = subprocess.run([sys.executable, str(ROOT / "scripts/build_registry.py"), "--check"], text=True,
                               capture_output=True)

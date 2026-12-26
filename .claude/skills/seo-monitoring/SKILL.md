@@ -4,7 +4,7 @@ description: Monitors search and AI visibility after changes, detects regression
 license: MIT
 compatibility: Needs exports or access to Search Console, Bing Webmaster Tools, analytics or logs. The self-check script needs Python 3.9 or later.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # SEO monitoring
@@ -19,7 +19,7 @@ Notice real problems early, ignore noise, and explain changes with evidence.
 
 ## Scope
 
-Baselines, checks, comparison, diagnosis and reports. Fixes go to other skills. This skill describes checks to run. Scheduling them needs a tool the person already has, such as CI or a monitoring service.
+Baselines, checks, comparison, diagnosis and reports. Fixes go to other skills, and growth plans to `segment-growth`. This skill describes checks to run. Scheduling them needs a tool the person already has, such as CI or a monitoring service.
 
 ## Inputs
 

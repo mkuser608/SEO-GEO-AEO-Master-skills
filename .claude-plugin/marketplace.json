@@ -1,0 +1,14 @@
+{
+  "name": "seo-geo-aeo-skills",
+  "description": "Evidence-based SEO, GEO and AEO skills with a dated registry of official sources.",
+  "owner": { "name": "mkuser608", "url": "https://github.com/mkuser608" },
+  "plugins": [
+    {
+      "name": "seo-geo-aeo",
+      "source": "./",
+      "description": "Nine skills to research, audit, fix and monitor search and AI visibility.",
+      "category": "marketing",
+      "tags": ["seo", "geo", "aeo"]
+    }
+  ]
+}
